@@ -12,7 +12,7 @@ Created by **Abdullah Abu Rasin**, **AAROS** (*Analyse · Architect · Realise O
 Drop `SKILL.md` and `references/` into **Antigravity**, **Claude Code**, **Codex**, **Cursor**, **Windsurf**, **Gemini**, **ChatGPT**, or any custom agent:
 
 ```bash
-git clone https://github.com/aburasin/aaros-ai-factory.git
+git clone https://github.com/aburassin/aaros-ai-factory.git
 cd aaros-ai-factory
 
 # Symlink into Antigravity, Claude Code, and/or Codex:
