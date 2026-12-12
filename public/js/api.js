@@ -3,9 +3,9 @@
  */
 
 export const ROLE_NAMES = {
-  chatgpt: "Codex · ChatGPT",
-  claude: "Claude",
-  neon: "Neon"
+  chatgpt: "Strategist",
+  claude: "Builder",
+  neon: "Delivery Lead"
 };
 
 export const MODE_LABELS = {

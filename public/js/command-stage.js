@@ -7,10 +7,10 @@
 import { esc } from "./api.js";
 
 const NODES = [
-  { id: "abdullah", title: "Abdullah", role: "Executive direction", col: "left" },
-  { id: "chatgpt", title: "Codex · ChatGPT", role: "Analyse & design", col: "mid-top" },
-  { id: "claude", title: "Claude", role: "Review & Chromium", col: "mid-center" },
-  { id: "neon", title: "Neon", role: "Engineering delivery", col: "mid-bottom" },
+  { id: "abdullah", title: "Director", role: "Executive direction", col: "left" },
+  { id: "chatgpt", title: "Strategist", role: "Analyse & design", col: "mid-top" },
+  { id: "claude", title: "Builder", role: "Code & verification", col: "mid-center" },
+  { id: "neon", title: "Delivery Lead", role: "Engineering & audit", col: "mid-bottom" },
   { id: "output", title: "Verified Output", role: "Acceptance & live proof", col: "right" }
 ];
 

@@ -110,9 +110,9 @@ function renderTopbarAgents(status) {
   if (!status?.agents) return;
   agentStatus = status;
   const order = [
-    ["chatgpt", "Codex"],
-    ["claude", "Claude"],
-    ["neon", "Neon"]
+    ["chatgpt", "Strategist"],
+    ["claude", "Builder"],
+    ["neon", "Delivery"]
   ];
   agentPillsEl.innerHTML = order
     .map(([role, label]) => {

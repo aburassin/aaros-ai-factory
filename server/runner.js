@@ -32,6 +32,24 @@ export const ARTIFACTS_DIR = resolve(__dirname, "..", "data", "artifacts");
 export const RUNNER_LEASE_MS = 300_000;
 const ROLES = ["chatgpt", "claude", "neon"];
 const PROGRAMS = { chatgpt: "codex", claude: "claude", neon: "agy" };
+const CUSTOM_CMD_ENV = {
+  chatgpt: "AAROS_STRATEGIST_CMD",
+  claude: "AAROS_BUILDER_CMD",
+  neon: "AAROS_DELIVERY_CMD"
+};
+const ROLE_LABELS = {
+  chatgpt: "Strategist",
+  claude: "Builder",
+  neon: "Delivery Lead"
+};
+
+function parseCustomCmd(envKey) {
+  const raw = (process.env[envKey] || "").trim();
+  if (!raw) return null;
+  const parts = raw.match(/(?:[^\s"']+|"[^"]*"|'[^']*')+/g) || [];
+  const cleaned = parts.map((p) => p.replace(/^["']|["']$/g, ""));
+  return cleaned.length ? { cmd: cleaned[0], args: cleaned.slice(1), raw } : null;
+}
 
 const NEON_SETTINGS = {
   agentMode: "plan",
@@ -357,16 +375,23 @@ export class AgentOrchestrator {
   }
 
   async refreshHealth() {
-    const codexPath = whichBinary(PROGRAMS.chatgpt);
-    const claudePath = whichBinary(PROGRAMS.claude);
-    const agyPath = whichBinary(PROGRAMS.neon);
+    const customStrat = parseCustomCmd(CUSTOM_CMD_ENV.chatgpt);
+    const customBuild = parseCustomCmd(CUSTOM_CMD_ENV.claude);
+    const customDeliv = parseCustomCmd(CUSTOM_CMD_ENV.neon);
+
+    const codexPath = customStrat ? whichBinary(customStrat.cmd) || (existsSync(customStrat.cmd) ? customStrat.cmd : null) : whichBinary(PROGRAMS.chatgpt);
+    const claudePath = customBuild ? whichBinary(customBuild.cmd) || (existsSync(customBuild.cmd) ? customBuild.cmd : null) : whichBinary(PROGRAMS.claude);
+    const agyPath = customDeliv ? whichBinary(customDeliv.cmd) || (existsSync(customDeliv.cmd) ? customDeliv.cmd : null) : whichBinary(PROGRAMS.neon);
     const browserRt = detectBrowserRuntime();
 
     let neonOnline = false;
-    let neonReason = "agy CLI not found on PATH";
-    if (agyPath) {
+    let neonReason = `Set ${CUSTOM_CMD_ENV.neon} or install a delivery CLI on PATH`;
+    if (customDeliv && agyPath) {
+      neonOnline = true;
+      neonReason = `Connected via ${customDeliv.raw}`;
+    } else if (agyPath) {
       neonOnline = await checkAgySignedIn(agyPath);
-      neonReason = neonOnline ? "Connected and ready" : "Installed — run agy in WSL to sign in and enable Neon";
+      neonReason = neonOnline ? "Connected and ready" : "Installed — sign in to enable Delivery Lead";
     }
 
     const prevRoles = this.status.roles.join(",");
@@ -383,33 +408,35 @@ export class AgentOrchestrator {
       agents: {
         chatgpt: {
           role: "chatgpt",
-          label: "Codex · ChatGPT",
-          cli: "codex",
+          label: ROLE_LABELS.chatgpt,
+          cli: customStrat ? customStrat.cmd : PROGRAMS.chatgpt,
           path: codexPath,
           online: Boolean(codexPath),
           busy: this.inFlight.has("chatgpt"),
           activeRun: this.inFlight.get("chatgpt") || null,
-          reason: codexPath ? "Connected and ready" : "codex CLI not found on PATH"
+          reason: codexPath
+            ? customStrat ? `Connected via ${customStrat.raw}` : "Connected and ready"
+            : `Set ${CUSTOM_CMD_ENV.chatgpt} or install a Strategist CLI`
         },
         claude: {
           role: "claude",
-          label: "Claude",
-          cli: "claude",
+          label: ROLE_LABELS.claude,
+          cli: customBuild ? customBuild.cmd : PROGRAMS.claude,
           path: claudePath,
           online: Boolean(claudePath),
           browserBuild: Boolean(claudePath && browserRt),
           busy: this.inFlight.has("claude"),
           activeRun: this.inFlight.get("claude") || null,
           reason: !claudePath
-            ? "claude CLI not found on PATH"
+            ? `Set ${CUSTOM_CMD_ENV.claude} or install a Builder CLI`
             : browserRt
-              ? "Connected with isolated Chromium sandbox"
+              ? customBuild ? `Connected via ${customBuild.raw} + Chromium sandbox` : "Connected with isolated Chromium sandbox"
               : "Connected (Chromium sandbox unavailable)"
         },
         neon: {
           role: "neon",
-          label: "Neon · Antigravity",
-          cli: "agy",
+          label: ROLE_LABELS.neon,
+          cli: customDeliv ? customDeliv.cmd : PROGRAMS.neon,
           path: agyPath,
           online: neonOnline,
           busy: this.inFlight.has("neon"),
@@ -609,9 +636,12 @@ export class AgentOrchestrator {
   }
 
   async runProvider(role, prompt, { schema = null, timeoutMs = 175_000, limit = 14000 } = {}) {
-    const bin = whichBinary(PROGRAMS[role]);
+    const custom = parseCustomCmd(CUSTOM_CMD_ENV[role]);
+    const bin = custom
+      ? whichBinary(custom.cmd) || (existsSync(custom.cmd) ? custom.cmd : null)
+      : whichBinary(PROGRAMS[role]);
     if (!bin) {
-      throw new Error(`The ${role} CLI (${PROGRAMS[role]}) is not available on PATH.`);
+      throw new Error(`No CLI configured for ${ROLE_LABELS[role] || role}. Set ${CUSTOM_CMD_ENV[role]} or add ${PROGRAMS[role]} to PATH.`);
     }
 
     const workDir = mkdtempSync(join(tmpdir(), "aaros-run-"));
@@ -620,7 +650,13 @@ export class AgentOrchestrator {
       let stdinText = null;
       const replyPath = join(workDir, "reply.txt");
 
-      if (role === "neon") {
+      if (custom) {
+        // Generic BYOM adapter: pass prompt on stdin (including JSON schema guidance when required)
+        args = [...custom.args];
+        stdinText = schema
+          ? `${prompt}\n\nReturn ONLY valid JSON matching this schema:\n${JSON.stringify(schema)}`
+          : prompt;
+      } else if (role === "neon") {
         args = [
           "--mode", "plan",
           "--sandbox",
@@ -695,9 +731,9 @@ export class AgentOrchestrator {
         throw new Error(hint);
       }
 
-      let result = role === "chatgpt" && existsSync(replyPath) ? readFileSync(replyPath, "utf8") : proc.stdout;
+      let result = !custom && role === "chatgpt" && existsSync(replyPath) ? readFileSync(replyPath, "utf8") : proc.stdout;
 
-      if (role === "claude" && schema) {
+      if (!custom && role === "claude" && schema) {
         try {
           const envelope = JSON.parse(proc.stdout);
           if (envelope.structured_output === undefined) throw new Error("Missing structured_output");

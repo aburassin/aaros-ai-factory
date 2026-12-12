@@ -79,14 +79,14 @@ function renderBeat2Relay(job, agentStatus, relayStep) {
     {
       id: "abdullah",
       role: "DIRECTOR",
-      name: "Abdullah",
+      name: "Owner",
       action: "1 Plain-English Idea",
       done: true,
       tone: "copper"
     },
     {
       id: "codex",
-      role: "AGENT 1 · CODEX",
+      role: "ROLE 1 · STRATEGIST",
       name: "Designs Plan",
       action: job?.workflow?.analysis ? `${job.workflow.analysis.journey.length} Steps · ${job.workflow.analysis.requirements.length} Rules` : "Scope & Architecture",
       done: roles.includes("chatgpt"),
@@ -94,7 +94,7 @@ function renderBeat2Relay(job, agentStatus, relayStep) {
     },
     {
       id: "claude",
-      role: "AGENT 2 · CLAUDE",
+      role: "ROLE 2 · BUILDER",
       name: "Builds & Tests",
       action: art ? `${art.checks.length}/${art.checks.length} Browser Checks ✓` : ws ? `${ws.files.length} Files · ${ws.testSummary}` : "Code & Verification",
       done: roles.includes("claude"),
@@ -102,7 +102,7 @@ function renderBeat2Relay(job, agentStatus, relayStep) {
     },
     {
       id: "neon",
-      role: "AGENT 3 · NEON",
+      role: "ROLE 3 · DELIVERY",
       name: "Delivers & Audits",
       action: ws ? `Git ${ws.commit.slice(0, 7)} · Audited` : "Governance & Handoff",
       done: roles.includes("neon"),
@@ -119,11 +119,11 @@ function renderBeat2Relay(job, agentStatus, relayStep) {
   ];
 
   const captions = [
-    "Abdullah gives one plain-English outcome — no technical spec required.",
-    "Codex turns the idea into a clear business case, journey, and design.",
-    "Claude writes the real application and runs automated tests automatically.",
-    "Neon & Codex verify governance, audit the code, and lock the revision.",
-    "A verified, working application is ready for Abdullah to test live."
+    "The owner gives one plain-English outcome — no technical spec required.",
+    "The Strategist model turns the idea into a clear business case, journey, and design.",
+    "The Builder model writes the real application and runs automated tests automatically.",
+    "The Delivery & Audit model verifies governance, audits the code, and locks the revision.",
+    "A verified, working application is ready for the owner to test live."
   ];
 
   return `
@@ -229,7 +229,7 @@ function renderBeat3Proof(job, activeShotIndex) {
           <div class="ps-pillar highlight-copper">
             <span class="ps-pillar-icon" aria-hidden="true">03</span>
             <h3>2nd-Model Audit</h3>
-            <strong>Codex Verified</strong>
+            <strong>Independently Audited</strong>
             <p>Independent AI model inspected the entire Git diff and test receipt before release.</p>
           </div>
         </div>

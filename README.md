@@ -1,92 +1,72 @@
-# AAROS AI Factory
+# AAROS · Operating System v2 (Model-Agnostic AI Factory Skill)
 
-> **From one plain-English executive idea to verified, live software — orchestrated across 3 AI agents (Codex, Claude, Neon) in a zero-dependency Node 24 + SQLite workspace.**
+> **Turn one plain-English executive idea into verified, live software in at most 3 prompts — using *any* AI model or coding agent.**
 
-Created by **Abdullah Abu Rasin** as an open-source, portable **Agent Skill** and standalone self-hosted web application implementing **AAR OS v2** (*Analyse · Architect · Realise*).
-
----
-
-## Why AAROS?
-
-Most AI coding tools trap teams in fragmented chat threads with no governance, no audit trail, and no proof the generated software actually works. **AAROS AI Factory** puts **one idea, one governed record, three specialized AI agents, real automated verification, and a keynote-ready presentation stage** in a single local workspace:
-
-- **Zero external npm runtime dependencies** — built natively on **Node 24** (`node:sqlite`, `node:http`, `node:crypto`, `node:test`).
-- **Direct 3-Agent Orchestration** — runs **Codex** (Business Case, BRD, Architecture & 2nd-Model Audit), **Claude** (Specialist Review, Multi-Record Browser Apps & Full-Stack Codebases), and **Neon (`agy`)** (Engineering Blueprints & Delivery Handoffs) in parallel across roles over real-time **Server-Sent Events (SSE)**.
-- **Two Real Build Engines:**
-  - **Track A · Verified Browser Apps (`webapp`)**: Generates AAR-styled multi-record single-page web apps, tests every business rule inside an isolated Linux **`bwrap --unshare-all` headless Chromium sandbox** with zero network access, captures **real JPEG verification screenshots**, and binds a **SHA-256 proof** to the preview.
-  - **Track B · Real Full-Stack Git Workspaces (`workspace`)**: Generates a complete multi-file **Node 24 + SQLite** persistent application inside an isolated Git repository (`data/workspaces/<jobId>/`), runs **`node --test`**, commits verified code to Git, triggers an **independent 2nd-model Codex diff audit**, and launches a live persistent server in 1 click.
-- **Podcast Stage Mode** — a zero-scroll, 1-screen **4-Beat Keynote Presenter** (`① The Idea → ② The AI Team → ③ The Proof → ④ Use It Live`) with `←` / `→` arrow-key navigation, animated 5-node agent relay, interactive Chromium proof spotlight, and **the real working app embedded live directly inside Beat 4**.
-- **Executive Visual Craft** — engineered with native CSS `color-scheme` + `light-dark()` (**Light / Auto / Dark** switcher), frosted `blur(32px)` sticky header, fluid `clamp()` spacing & typescale, strict `style-src 'self'` CSP, and the signature **AAR Navy / Copper / Teal / Ivory** identity.
+Created by **Abdullah Abu Rasin**, **AAROS** (*Analyse · Architect · Realise Operating System v2*) is an open-source, model-agnostic **Markdown Agent Skill** paired with an optional, zero-dependency **Node 24 + SQLite** local workspace and full-screen **Podcast Stage** presenter.
 
 ---
 
-## Architecture
+## Use It Your Way (Zero Vendor Lock-In)
 
-```text
-┌────────────────────────────────────────────────────────────────────────────┐
-│  AAROS Web UI  (Factory Floor · 4-Tab Project Room · Agents · Podcast Stage)│
-│  Native CSS light-dark()  ·  Real-time SSE (/api/events)  ·  Strict CSP     │
-└───────────────────────────────────┬────────────────────────────────────────┘
-                                    │ HTTP + SSE
-┌───────────────────────────────────▼────────────────────────────────────────┐
-│  Node 24 Server  (server/index.js · api.js · security.js · db.js)          │
-│  Built-in SQLite WAL (data/aaros.db) · Credential Leak Guard · CSRF Guard  │
-└──────────────┬────────────────────────────────────┬────────────────────────┘
-               │ Direct 3-Agent Orchestrator        │ Isolated Build Engines
-   ┌───────────┼───────────┐            ┌───────────┴────────────┐
-   ▼           ▼           ▼            ▼                        ▼
- Codex       Claude       Neon     bwrap Chromium           Isolated Git Repo
-(codex)     (claude)     (agy)     (Zero-network E2E +      (Node 24 + SQLite +
-Analyse ·   Review ·     Blueprint  JPEG Screenshots +       node --test + Diff
-Design ·    Build        & Handoff  SHA-256 Receipt)         + Live App Server)
-2nd Audit
-```
+### 1. Pure Markdown Skill (Works in Any AI Model — Zero Setup)
+Drop `SKILL.md` and `references/` into **Antigravity**, **Claude Code**, **Codex**, **Cursor**, **Windsurf**, **Gemini**, **ChatGPT**, or any custom agent:
 
----
-
-## Quick Start (Standalone)
-
-### Prerequisites
-- **Node.js 24+** (`node -v` ≥ `v24.0.0`, for built-in `node:sqlite`)
-- One or more authenticated local agent CLIs on your `PATH`:
-  - `codex` (OpenAI Codex CLI — Analyse, Architect, 2nd-Model Audit)
-  - `claude` (Claude Code CLI — Specialist Review, Browser Builds, Full-Stack Builds)
-  - `agy` (Antigravity CLI — Neon Engineering Blueprints & Delivery Handoffs)
-- *(Optional, Linux/WSL2)* `bwrap` + Playwright Chromium headless shell for isolated browser app verification.
-
-### Run Locally
 ```bash
-git clone https://github.com/<your-username>/aaros-ai-factory.git
+git clone https://github.com/aburasin/aaros-ai-factory.git
 cd aaros-ai-factory
 
-# Verify everything passes out of the box
-npm test
-
-# (Optional) Seed a clean showcase project to test Podcast Stage immediately
-npm run seed
-
-# Start AAROS (auto-detects Node 24+ and local agent CLIs)
-./scripts/start.sh
+# Symlink into Antigravity, Claude Code, and/or Codex:
+./scripts/install-skill.sh all
 ```
-Open **[http://127.0.0.1:4173](http://127.0.0.1:4173)** and click **▶ Present on Podcast Stage**.
+Or simply paste [SKILL.md](./SKILL.md) into any AI chat alongside [references/project-record-template.md](./references/project-record-template.md) and start with:
+> *"Use AAROS v2. Deliver [your business outcome]."*
+
+### 2. Optional Local AAROS Factory Web Workspace (Zero npm Dependencies)
+Want the visual Command Cockpit, SQLite project ledger, real-time SSE telemetry, automated browser/Git verification, and 1-click **Podcast Stage Mode**?
+
+```bash
+# Requires Node.js 24+ (uses built-in node:sqlite — zero npm install!)
+npm test
+npm run seed          # Optional: seeds a sample showcase project
+./scripts/start.sh    # Open http://127.0.0.1:4173
+```
 
 ---
 
-## Install as an Agent Skill
+## Bring Your Own Models (1 Model, 2 Models, or 3+ Models)
 
-This repository is a complete, portable **Agent Skill** (`SKILL.md` + `references/` + `scripts/`) compatible with **Antigravity**, **Claude Code**, and **Codex**:
+AAROS separates **functional roles**, never AI vendors:
+
+| Role | Responsibility | Bring Any Model / CLI |
+| --- | --- | --- |
+| **Strategist** | Business Case, End-to-End Journey, BRD, Operating Design & 2nd-Model Audit | Set `AAROS_STRATEGIST_CMD` (or auto-detects local CLI) |
+| **Builder** | Multi-record browser apps (isolated Chromium + screenshots) & full-stack Git repos (`node --test`) | Set `AAROS_BUILDER_CMD` (or auto-detects local CLI) |
+| **Delivery Lead** | Engineering Blueprints, Delivery Handoffs & Governance | Set `AAROS_DELIVERY_CMD` (or auto-detects local CLI) |
+
+Any custom command that reads a prompt from `stdin` and writes its reply to `stdout` works — including **OpenAI / Codex**, **Anthropic / Claude**, **Google Gemini / Antigravity**, **Ollama / local open-weights**, **OpenRouter**, or your own wrapper script!
 
 ```bash
-# Install symlink for Antigravity, Claude Code, and Codex in one command:
-./scripts/install-skill.sh all
-
-# Or target a single tool:
-./scripts/install-skill.sh antigravity
-./scripts/install-skill.sh claude
-./scripts/install-skill.sh codex
+# Example: plug in any custom model CLI commands
+export AAROS_STRATEGIST_CMD="ollama run qwen2.5:32b"
+export AAROS_BUILDER_CMD="claude -p"
+export AAROS_DELIVERY_CMD="gemini"
+export AAROS_OWNER="Your Name"
+./scripts/start.sh
 ```
 
-You can also copy or submodule this folder directly into any repository's `.agents/skills/aaros-ai-factory/` directory so your entire team shares it automatically.
+---
+
+## What’s Inside
+
+- **`SKILL.md`** — Standalone, model-agnostic Markdown Skill ready for any agent or LLM.
+- **`references/`** — Progressive-disclosure guides:
+  - [aar-os-v2-method.md](./references/aar-os-v2-method.md) — The 6-stage AAR OS v2 model & ≤ 3 prompts governance discipline.
+  - [project-record-template.md](./references/project-record-template.md) — Copy-paste Markdown Project Record & BRD template for pure-chat use.
+  - [architecture.md](./references/architecture.md) — Local Node 24 + SQLite engine, pluggable model CLI contract, REST/SSE APIs.
+  - [brand-and-ux.md](./references/brand-and-ux.md) — AAR visual tokens, native CSS `light-dark()` theming, and 4-Beat Podcast Stage guide.
+- **Track A · Verified Browser Apps (`webapp`)** — Generates multi-record single-page web apps, verifies them inside isolated Linux `bwrap` headless Chromium, captures **real JPEG screenshots**, and binds a SHA-256 proof.
+- **Track B · Full-Stack Git Workspaces (`workspace`)** — Generates multi-file persistent Node 24 + SQLite apps inside isolated Git repos, runs real `node --test`, commits verified code, runs an independent 2nd-model diff audit, and launches a live persistent server.
+- **Podcast Stage Mode** — Zero-scroll, 1-screen **4-Beat Keynote Story** (`① The Idea → ② The AI Team → ③ The Proof → ④ Use It Live` with the live app embedded directly in Beat 4 and `←` / `→` arrow-key navigation).
 
 ---
 
@@ -94,32 +74,14 @@ You can also copy or submodule this folder directly into any repository's `.agen
 
 | Environment Variable | Default | Purpose |
 | --- | --- | --- |
-| `PORT` | `4173` | HTTP port for the AAROS server |
-| `HOST` | `127.0.0.1` | Bind address (`0.0.0.0` for LAN/reverse proxy) |
-| `AAROS_DB` | `./data/aaros.db` | Path to SQLite WAL database |
-| `AAROS_OWNER` | `Director` | Display name & initials shown in the sidebar |
-| `AAROS_WORKSPACE` | `Standalone workspace` | Subtitle shown under owner name |
-| `AAROS_PLAYWRIGHT_DIR` | *(auto-detected)* | Path to Playwright `node_modules` for Chromium sandbox |
-
----
-
-## Commands
-
-| Command | Description |
-| --- | --- |
-| `./scripts/start.sh` | Launch AAROS with automatic Node 24+ and CLI discovery |
-| `npm test` | Run all unit, end-to-end API, Git workspace, and Chromium sandbox tests |
-| `npm run check` | Fast syntax check across core server & shared modules |
-| `npm run probe` | Probe live connectivity against connected local agent CLIs |
-| `npm run seed` | Seed a clean public demo project for instant Podcast Stage walkthroughs |
-
----
-
-## Security & Governance Guardrails
-- **Credential Leak Protection:** Automatically blocks private keys (`-----BEGIN ... PRIVATE KEY-----`) and common API/GitHub token patterns on both inputs and agent responses.
-- **Strict CSP (`style-src 'self'`):** Zero inline scripts or inline styles in the AAROS shell; generated browser artifacts execute inside `sandbox="allow-scripts allow-forms"` iframes with `default-src 'none'`.
-- **Isolated Verification:** Chromium runs inside Linux `bwrap --unshare-all` (no network, no home directory); full-stack workspaces validate every relative file path against traversal and automatically roll back failed test runs.
-- **No Private Data Bundled:** Runtime databases (`data/`), screenshots, and generated workspaces are `.gitignore`d and created fresh per host.
+| `PORT` | `4173` | HTTP server port |
+| `HOST` | `127.0.0.1` | Bind address |
+| `AAROS_DB` | `./data/aaros.db` | SQLite WAL database path |
+| `AAROS_OWNER` | `Director` | Display name & initials in sidebar |
+| `AAROS_WORKSPACE` | `Standalone workspace` | Subtitle under owner name |
+| `AAROS_STRATEGIST_CMD` | *(auto-detect)* | Custom shell command for Strategist role (reads prompt from stdin) |
+| `AAROS_BUILDER_CMD` | *(auto-detect)* | Custom shell command for Builder role (reads prompt from stdin) |
+| `AAROS_DELIVERY_CMD` | *(auto-detect)* | Custom shell command for Delivery Lead role (reads prompt from stdin) |
 
 ---
 

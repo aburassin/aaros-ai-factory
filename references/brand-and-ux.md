@@ -15,15 +15,15 @@
 | **Steel** | `#67717A` | Muted metadata (WCAG AA compliant) |
 | **Line** | `#DAD8D0` | 1px architectural hairline dividers |
 
-- **Headings:** `Georgia, "Times New Roman", serif` (`400` normal weight for large display elegance; `600` semibold for micro-headings).
-- **UI & Body:** `Arial, Helvetica, sans-serif` with optical line-height `calc(6px + 2.125ex)` and tabular numerals (`font-variant-numeric: tabular-nums`).
-- **Theming Engine:** Native CSS `color-scheme` + `light-dark()` (`.scheme-only-light`, `.scheme-light-dark`, `.scheme-only-dark`) with zero JS theme overrides and strict `style-src 'self'` CSP.
+- **Headings:** `Georgia, "Times New Roman", serif` (`400` normal weight on display headings; `600` semibold on micro-headings).
+- **UI & Body:** `Arial, Helvetica, sans-serif` with optical leading `calc(6px + 2.125ex)` and tabular numerals (`font-variant-numeric: tabular-nums`).
+- **Theming Engine:** Native CSS `color-scheme` + `light-dark()` (`.scheme-only-light`, `.scheme-light-dark`, `.scheme-only-dark`) with strict `style-src 'self'` CSP.
 
-## Podcast Stage 4-Beat Presentation Flow
+## Podcast Stage — 4-Beat Zero-Scroll Visual Story
 
-Press **Podcast Stage** in the top bar (or **▶ Present on Podcast Stage** on `#factory`) for a single-viewport, zero-scroll keynote experience:
+Click **Podcast Stage** in the top bar for a full-screen 16:9 presentation with `←` / `→` arrow-key navigation:
 
 1. **`① The Idea`** — One giant title, one plain-English quote, and 3–4 crisp outcome chips.
-2. **`② The AI Team`** — Animated 5-step horizontal relay (`Abdullah → Codex → Claude → Neon → Live Software`) with a glowing progress line and 1-sentence captions.
-3. **`③ The Proof`** — Interactive Chromium verification screenshot spotlight (click any `✓` check to swap the hero screenshot) or 3-pillar full-stack architecture proof.
-4. **`④ Use It Live`** — The actual working application embedded directly inside the slide (sandboxed browser app or auto-launched persistent SQLite server) with keyboard navigation (`←` / `→` / `Esc`) and a top-bar project switcher.
+2. **`② The AI Team`** — Animated 5-step horizontal relay (`Owner → Strategist → Builder → Delivery & Audit → Live Software`) with a glowing progress line and 1-sentence captions.
+3. **`③ The Proof`** — Interactive verification screenshot spotlight (click any `✓` check to swap the screenshot) or 3-pillar full-stack architecture summary.
+4. **`④ Use It Live`** — The actual working application embedded directly inside Beat 4.
