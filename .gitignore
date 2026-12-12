@@ -1,0 +1,13 @@
+# Runtime data & generated artifacts (never commit)
+data/
+*.db
+*.db-wal
+*.db-shm
+*.log
+.env
+.env.*
+
+# Dependencies & OS noise
+node_modules/
+.DS_Store
+Thumbs.db

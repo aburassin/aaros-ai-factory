@@ -1,0 +1,19 @@
+{
+  "name": "aaros-ai-factory",
+  "version": "2.1.0",
+  "private": true,
+  "type": "module",
+  "description": "AAROS AI Factory — Portable Agent Skill & Standalone 3-Agent Governed Software Factory (Codex, Claude, Neon) with Podcast Stage Mode, Isolated Chromium Proofs, and Full-Stack Git Workspaces.",
+  "author": "Abdullah Abu Rasin",
+  "license": "MIT",
+  "engines": {
+    "node": ">=24.0.0"
+  },
+  "scripts": {
+    "start": "node server/index.js",
+    "test": "node --test test/workflow.test.mjs test/api.test.mjs test/runner.test.mjs",
+    "probe": "node server/probe.js",
+    "seed": "node scripts/seed-demo.mjs",
+    "check": "node --check server/index.js && node --check server/api.js && node --check server/runner.js && node --check shared/workflow.js"
+  }
+}

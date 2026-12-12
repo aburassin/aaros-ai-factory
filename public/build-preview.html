@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en" class="scheme-only-light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#061522">
+  <title>Working artifact · AAROS</title>
+  <link rel="stylesheet" href="/styles/tokens.css">
+  <link rel="stylesheet" href="/styles/app.css">
+  <script type="module" src="/js/build-preview.js"></script>
+</head>
+<body class="preview-body">
+  <header class="preview-header">
+    <div class="preview-brand">
+      <span class="aar-monogram small" aria-hidden="true">A<b>A</b>R</span>
+      <a id="back" class="preview-back" href="/#jobs">← Back to job records</a>
+    </div>
+    <span class="preview-badge">Sandboxed Private Preview</span>
+  </header>
+
+  <main class="preview-main">
+    <section class="panel preview-intro">
+      <div>
+        <span class="eyebrow">TESTED ARTIFACT</span>
+        <h1 id="title">Working artifact</h1>
+        <p id="status" role="status">Loading the tested app…</p>
+      </div>
+      <div class="preview-actions">
+        <a id="source" class="btn secondary" hidden>Download source (.html.txt)</a>
+      </div>
+    </section>
+
+    <div class="preview-frame-wrap" id="frame-wrap" hidden>
+      <iframe
+        id="app"
+        title="Working app preview"
+        sandbox="allow-scripts allow-forms"
+        referrerpolicy="no-referrer"
+      ></iframe>
+    </div>
+
+    <details id="verification" class="panel preview-verification" open hidden>
+      <summary>Isolated Chromium Verification Receipt</summary>
+      <ul id="checks" class="receipt-list"></ul>
+      <div id="gallery-wrap" hidden>
+        <span class="eyebrow mt-12">VERIFIED SCREENSHOT CAPTURES</span>
+        <div id="gallery" class="proof-gallery"></div>
+      </div>
+      <p id="revision" class="mono-meta"></p>
+    </details>
+  </main>
+
+  <dialog id="preview-lightbox" class="lightbox-dialog">
+    <div class="dialog-heading">
+      <h3 id="preview-lightbox-caption"></h3>
+      <button type="button" class="icon-close" id="preview-lightbox-close" aria-label="Close">×</button>
+    </div>
+    <img id="preview-lightbox-img" class="lightbox-img" alt="">
+  </dialog>
+</body>
+</html>

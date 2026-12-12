@@ -1,0 +1,127 @@
+/**
+ * AAROS Design System Tokens — Porsche Design System v4.11.0 Precision Architecture
+ * mapped onto Abdullah Abu Rasin (AAR) Brand Identity.
+ *
+ * - Native CSS color-scheme + light-dark() theming engine (no JS theme props)
+ * - Exact PDS v4 fluid clamp() spacing & typescale + calc(6px + 2.125ex) leading
+ * - Exact PDS v4 radius hierarchy (8 / 12 / 16 / 24px), blur(32px) frosted glass,
+ *   cubic-bezier motion choreography, and WCAG 2.2 AA contrast discipline
+ * - 100% AAR brand typography (Georgia / Arial), AAR monogram, and AAR palette
+ */
+
+:root {
+  color-scheme: only light;
+
+  /* ── Official AAR Brand Core Palette ─────────────────────────────────────── */
+  --aar-navy: #0B1F3A;
+  --aar-deep: #061522;
+  --aar-ink: #142839;
+  --aar-copper: #B45F2A;
+  --aar-copper-light: #D08A5A;
+  --aar-teal: #167C80;
+  --aar-ivory: #FAF6EF;
+  --aar-sand: #F3E8D8;
+  --aar-steel: #67717A;
+  --aar-line: #DAD8D0;
+
+  /* ── PDS v4 Luminance & Surface Hierarchy (light-dark adaptive) ──────────── */
+  --p-color-canvas: light-dark(#FAF6EF, #061522);
+  --p-color-surface: light-dark(#FFFDF8, #0D2136);
+  --p-color-surface-subtle: light-dark(#F3E8D8, #132B45);
+  --p-color-surface-inset: light-dark(#F7F0E4, #091A2B);
+
+  --p-color-frosted-soft: light-dark(rgba(11, 31, 58, 0.045), rgba(250, 246, 239, 0.06));
+  --p-color-frosted: light-dark(rgba(250, 246, 239, 0.82), rgba(6, 21, 34, 0.80));
+  --p-color-frosted-strong: light-dark(rgba(11, 31, 58, 0.10), rgba(250, 246, 239, 0.14));
+  --p-color-backdrop: rgba(6, 21, 34, 0.56);
+
+  /* ── PDS v4 Foreground Contrast Ladder (WCAG 2.2 AA) ─────────────────────── */
+  --p-color-primary: light-dark(#0B1F3A, #FAF6EF);
+  --p-color-contrast-higher: light-dark(#142839, rgba(250, 246, 239, 0.88));
+  --p-color-contrast-high: light-dark(rgba(20, 40, 57, 0.78), rgba(250, 246, 239, 0.72));
+  --p-color-contrast-medium: light-dark(#586672, rgba(250, 246, 239, 0.58));
+  /* Decorative borders/dividers only — never for text */
+  --p-color-contrast-low: light-dark(rgba(20, 40, 57, 0.28), rgba(250, 246, 239, 0.24));
+  --p-color-contrast-lower: light-dark(#DAD8D0, rgba(250, 246, 239, 0.13));
+
+  /* ── AAR Brand Accents & Semantic States (light-dark adaptive) ───────────── */
+  --aar-accent: light-dark(#B45F2A, #D08A5A);
+  --aar-accent-hover: light-dark(#93491D, #DFA074);
+  --aar-accent-ink: light-dark(#FFFFFF, #061522);
+  --aar-accent-text: light-dark(#964B1E, #E3A57A);
+  --aar-accent-low: light-dark(rgba(180, 95, 42, 0.13), rgba(208, 138, 90, 0.20));
+
+  --p-color-teal: light-dark(#167C80, #4DC6C9);
+  --p-color-teal-hover: light-dark(#116266, #6AD6D9);
+  --p-color-teal-ink: light-dark(#FFFFFF, #061522);
+  --p-color-teal-low: light-dark(rgba(22, 124, 128, 0.14), rgba(77, 198, 201, 0.18));
+
+  --p-color-success: light-dark(#146B66, #52D1AC);
+  --p-color-success-low: light-dark(rgba(22, 124, 128, 0.14), rgba(82, 209, 172, 0.18));
+  --p-color-warning: light-dark(#9A4E1A, #F0AD6B);
+  --p-color-warning-low: light-dark(rgba(180, 95, 42, 0.14), rgba(240, 173, 107, 0.18));
+  --p-color-error: light-dark(#A8281D, #FF7A70);
+  --p-color-error-low: light-dark(rgba(168, 40, 29, 0.12), rgba(255, 122, 112, 0.18));
+  --p-color-info: light-dark(#0B1F3A, #9BC4E8);
+  --p-color-info-low: light-dark(rgba(11, 31, 58, 0.09), rgba(155, 196, 232, 0.16));
+
+  /* Accessible focus ring (AAR Teal in both modes, >= 3:1 contrast) */
+  --p-color-focus: light-dark(#167C80, #5AD3D6);
+
+  /* ── AAR Brand Typography + PDS v4 Fluid Typescale & Optical Leading ─────── */
+  --font-serif: Georgia, "Times New Roman", serif;
+  --font-sans: Arial, Helvetica, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  --p-leading-normal: calc(6px + 2.125ex);
+  --p-typescale-2xs: 0.75rem;
+  --p-typescale-xs: 0.875rem;
+  --p-typescale-sm: 1rem;
+  --p-typescale-md: clamp(1.13rem, 0.21vw + 1.08rem, 1.33rem);
+  --p-typescale-lg: clamp(1.27rem, 0.51vw + 1.16rem, 1.78rem);
+  --p-typescale-xl: clamp(1.42rem, 0.94vw + 1.23rem, 2.37rem);
+  --p-typescale-2xl: clamp(1.6rem, 1.56vw + 1.29rem, 3.16rem);
+
+  /* ── PDS v4 Fluid & Static Spacing ───────────────────────────────────────── */
+  --p-spacing-fluid-xs: clamp(4px, 0.25vw + 3px, 8px);
+  --p-spacing-fluid-sm: clamp(8px, 0.5vw + 6px, 16px);
+  --p-spacing-fluid-md: clamp(16px, 1.25vw + 12px, 32px);
+  --p-spacing-fluid-lg: clamp(28px, 2.5vw + 20px, 64px);
+
+  --p-spacing-static-2xs: 1px;
+  --p-spacing-static-xs: 4px;
+  --p-spacing-static-sm: 8px;
+  --p-spacing-static-md: 16px;
+  --p-spacing-static-lg: 32px;
+
+  /* ── PDS v4 Radius System (Web / App Unified) ────────────────────────────── */
+  --p-radius-xs: 2px;
+  --p-radius-sm: 4px;
+  --p-radius-md: 6px;
+  --p-radius-lg: 8px;   /* Compact controls */
+  --p-radius-xl: 12px;  /* Default interactive controls */
+  --p-radius-2xl: 16px; /* Notifications, callouts, selection cards */
+  --p-radius-3xl: 24px; /* Primary cards, tiles, dialogs */
+  --p-radius-full: calc(infinity * 1px);
+
+  /* ── PDS v4 Glass Blur, Shadows & Motion Choreography ────────────────────── */
+  --p-blur-frosted: blur(32px);
+  --p-shadow-sm: 0px 3px 8px rgba(6, 21, 34, 0.12);
+  --p-shadow-md: 0px 4px 16px rgba(6, 21, 34, 0.16);
+  --p-shadow-lg: 0px 8px 40px rgba(6, 21, 34, 0.24);
+
+  --p-duration-sm: 0.25s;
+  --p-duration-md: 0.4s;
+  --p-duration-lg: 0.6s;
+  --p-ease-in-out: cubic-bezier(0.25, 0.1, 0.25, 1);
+  --p-ease-in: cubic-bezier(0, 0, 0.2, 1);
+  --p-ease-out: cubic-bezier(0.4, 0, 0.5, 1);
+
+  --sidebar-width: 262px;
+  --sidebar-collapsed: 76px;
+}
+
+/* Native PDS v4 Color-Scheme Context Classes */
+.scheme-only-light { color-scheme: only light; }
+.scheme-only-dark { color-scheme: only dark; }
+.scheme-light-dark { color-scheme: light dark; }
